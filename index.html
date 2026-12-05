@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Weight Model Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: an engineering drawing set. Cool drafting-paper ground, ink-blue linework, one signal-orange mark for the coder model. Each section is a numbered sheet with a title block. */
+:root{--paper:#eef1f4;--panel:#f8fafb;--ink:#14263b;--muted:#586a7e;--rule:#b9c4cf;--accent:#c8501a;
+--display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#0f1a27;--panel:#162434;--ink:#dfe7ef;--muted:#93a4b6;--rule:#33475c;--accent:#f08a4b}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#0f1a27;--panel:#162434;--ink:#dfe7ef;--muted:#93a4b6;--rule:#33475c;--accent:#f08a4b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--body)}
+main{max-width:1040px;margin:0 auto;padding:0 20px 72px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.08}
+p{margin:0;max-width:65ch}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.mono{font:400 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.hero{padding:56px 0 40px;display:grid;gap:22px}
+.hero h1{font-size:clamp(2.5rem,7.4vw,5.2rem);font-weight:700;letter-spacing:-.03em}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lede{font-size:1.2rem;line-height:1.5;max-width:58ch}
+.block{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--ink);margin-top:10px}
+.block div{padding:10px 14px;border-right:1px solid var(--rule);display:grid;gap:2px}
+.block div:last-child{border-right:0}
+.block b{font:500 15px/1.3 var(--body)}
+@media (max-width:700px){.block{grid-template-columns:1fr 1fr}.block div:nth-child(2){border-right:0}.block div:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+</style>
+<header class="hero">
+  <p class="mono">Portfolio · Open-weight model project · Small-business website rebuild</p>
+  <h1>AI agents that plan, write and review software <em>on one desk-side machine</em>.</h1>
+  <p class="lede">The Open Weight Model Project is a working lab for agentic workflows built on open-weight models. The models run on a single Mac, so prompts, code and business data stay on the machine.</p>
+  <div class="block" aria-label="Project summary">
+    <div><span class="mono">Hardware</span><b>One Mac, 112 GB GPU memory</b></div>
+    <div><span class="mono">Planner · reviewer</span><b>gpt-oss-120b</b></div>
+    <div><span class="mono">Coder</span><b>Muse Glimmer 30B</b></div>
+    <div><span class="mono">Outbound traffic</span><b>Filtered by LuLu firewall</b></div>
+  </div>
+</header>
+
+<style>
+.sheet{border-top:1px solid var(--ink);padding:26px 0 44px;display:grid;gap:20px}
+.sheet>header{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between}
+.sheet h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:700;letter-spacing:-.02em}
+figure{margin:0;display:grid;gap:10px}
+.draw{overflow-x:auto;background:var(--panel);border:1px solid var(--rule);padding:14px}
+.draw svg{display:block;width:100%;min-width:760px;height:auto;color:var(--ink)}
+figcaption{font-size:.93rem;color:var(--muted);max-width:72ch}
+.bx{fill:var(--paper);stroke:currentColor;stroke-width:1.4}
+.bx.hot{stroke:var(--accent);stroke-width:2.2}
+.edge{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:6 5}
+.ln{fill:none;stroke:currentColor;stroke-width:1.4}
+.ln.hot{stroke:var(--accent)}
+.t{font:600 14px var(--body);fill:currentColor}
+.s{font:400 11px var(--mono);fill:var(--muted)}
+.s.hot{fill:var(--accent)}
+</style>
+<section class="sheet" id="architecture">
+  <header><h2>System architecture</h2><span class="mono">Sheet 1 of 5</span></header>
+  <p>Two open-weight models split the work. The larger one plans and reviews. The smaller one is the only model that writes code. An orchestrator routes each request and runs tools from a shared library.</p>
+  <figure>
+    <div class="draw">
+    <svg viewBox="0 0 940 420" role="img" aria-label="A request enters the Mac, where an orchestrator sends planning and review to gpt-oss-120b, coding to Muse Glimmer 30B, and tool calls to a shared library. A frontier cloud model contributes only a one-time rubric.">
+      <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <rect class="edge" x="170" y="28" width="600" height="368"/>
+      <text class="s" x="186" y="50">ONE MAC · 112 GB GPU MEMORY · MODELS RUN ON-DEVICE</text>
+      <text class="s" x="186" y="382">LULU FIREWALL FILTERS OUTBOUND CONNECTIONS</text>
+
+      <rect class="bx" x="20" y="62" width="130" height="56"/>
+      <text class="t" x="85" y="86" text-anchor="middle">Frontier model</text>
+      <text class="s" x="85" y="104" text-anchor="middle">one-time bulk work</text>
+
+      <rect class="bx" x="20" y="180" width="110" height="56"/>
+      <text class="t" x="75" y="204" text-anchor="middle">Operator</text>
+      <text class="s" x="75" y="222" text-anchor="middle">writes the spec</text>
+
+      <rect class="bx" x="200" y="180" width="140" height="56"/>
+      <text class="t" x="270" y="204" text-anchor="middle">Orchestrator</text>
+      <text class="s" x="270" y="222" text-anchor="middle">local model</text>
+
+      <rect class="bx" x="480" y="90" width="170" height="56"/>
+      <text class="t" x="565" y="114" text-anchor="middle">Planner · reviewer</text>
+      <text class="s" x="565" y="132" text-anchor="middle">gpt-oss-120b</text>
+
+      <rect class="bx" x="480" y="180" width="170" height="56"/>
+      <text class="t" x="565" y="204" text-anchor="middle">Tool library</text>
+      <text class="s" x="565" y="222" text-anchor="middle">functions · MCP · scripts</text>
+
+      <rect class="bx hot" x="480" y="270" width="170" height="56"/>
+      <text class="t" x="565" y="294" text-anchor="middle">Coder</text>
+      <text class="s hot" x="565" y="312" text-anchor="middle">Muse Glimmer 30B</text>
+
+      <rect class="bx" x="810" y="180" width="110" height="56"/>
+      <text class="t" x="865" y="204" text-anchor="middle">Outputs</text>
+      <text class="s" x="865" y="222" text-anchor="middle">apps · agents</text>
+
+      <polyline class="ln" points="150,90 270,90 270,178" marker-end="url(#ah)"/>
+      <text class="s" x="210" y="82" text-anchor="middle">rubric</text>
+      <line class="ln" x1="130" y1="208" x2="198" y2="208" marker-end="url(#ah)"/>
+      <text class="s" x="150" y="200" text-anchor="middle">spec</text>
+      <line class="ln" x1="340" y1="208" x2="478" y2="208" marker-end="url(#ah)"/>
+      <text class="s" x="420" y="200" text-anchor="middle">run tools</text>
+      <polyline class="ln" points="360,208 360,118 478,118" marker-end="url(#ah)"/>
+      <text class="s" x="420" y="110" text-anchor="middle">plan · review</text>
+      <polyline class="ln hot" points="360,208 360,298 478,298" marker-end="url(#ah)"/>
+      <text class="s hot" x="420" y="290" text-anchor="middle">write code</text>
+      <line class="ln" x1="565" y1="270" x2="565" y2="238" marker-end="url(#ah)"/>
+      <text class="s" x="575" y="258">calls</text>
+      <line class="ln" x1="650" y1="208" x2="808" y2="208" marker-end="url(#ah)"/>
+      <text class="s" x="710" y="200" text-anchor="middle">builds</text>
+    </svg>
+    </div>
+    <figcaption>Everything inside the dashed line runs on the Mac. The frontier model sits outside it and is used once per job type, to do bulk work and write the rubric the local orchestrator follows afterwards.</figcaption>
+  </figure>
+</section>
+
+<style>
+.flows{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border:1px solid var(--rule);background:var(--panel)}
+.flows article{padding:20px 22px;display:grid;gap:8px;align-content:start;border-bottom:1px solid var(--rule)}
+.flows article:nth-child(odd){border-right:1px solid var(--rule)}
+.flows article:nth-last-child(-n+2){border-bottom:0}
+.flows h3{font-size:1.25rem;font-weight:700}
+.flows p{font-size:.98rem}
+@media (max-width:700px){.flows{grid-template-columns:1fr}.flows article{border-right:0!important;border-bottom:1px solid var(--rule)!important}.flows article:last-child{border-bottom:0!important}}
+</style>
+<section class="sheet" id="workflows">
+  <header><h2>Agentic workflows</h2><span class="mono">Sheet 2 of 5</span></header>
+  <p>The core workflow is a build loop. Each step has one owner, and the model that writes code never grades its own work.</p>
+  <figure>
+    <div class="draw">
+    <svg viewBox="0 0 1000 190" role="img" aria-label="Build loop: a spec is planned and its outcome predicted by gpt-oss-120b, coded by Muse Glimmer 30B, then reviewed by gpt-oss-120b, which either sends it back for revision or passes it.">
+      <rect class="bx" x="20" y="40" width="140" height="60"/><text class="t" x="90" y="66" text-anchor="middle">Spec</text><text class="s" x="90" y="84" text-anchor="middle">operator</text>
+      <rect class="bx" x="205" y="40" width="140" height="60"/><text class="t" x="275" y="66" text-anchor="middle">Plan</text><text class="s" x="275" y="84" text-anchor="middle">gpt-oss-120b</text>
+      <rect class="bx" x="390" y="40" width="140" height="60"/><text class="t" x="460" y="66" text-anchor="middle">Predict</text><text class="s" x="460" y="84" text-anchor="middle">gpt-oss-120b</text>
+      <rect class="bx hot" x="575" y="40" width="140" height="60"/><text class="t" x="645" y="66" text-anchor="middle">Code</text><text class="s hot" x="645" y="84" text-anchor="middle">Muse Glimmer 30B</text>
+      <rect class="bx" x="760" y="40" width="140" height="60"/><text class="t" x="830" y="66" text-anchor="middle">Review</text><text class="s" x="830" y="84" text-anchor="middle">gpt-oss-120b</text>
+      <line class="ln" x1="160" y1="70" x2="203" y2="70" marker-end="url(#ah)"/>
+      <line class="ln" x1="345" y1="70" x2="388" y2="70" marker-end="url(#ah)"/>
+      <line class="ln" x1="530" y1="70" x2="573" y2="70" marker-end="url(#ah)"/>
+      <line class="ln" x1="715" y1="70" x2="758" y2="70" marker-end="url(#ah)"/>
+      <line class="ln" x1="900" y1="70" x2="958" y2="70" marker-end="url(#ah)"/>
+      <text class="s" x="930" y="60" text-anchor="middle">pass</text>
+      <polyline class="ln hot" points="830,100 830,150 645,150 645,102" marker-end="url(#ah)"/>
+      <text class="s hot" x="737" y="142" text-anchor="middle">revise</text>
+    </svg>
+    </div>
+    <figcaption>The build loop. A benchmark stage measures the loop before it is trusted with larger builds.</figcaption>
+  </figure>
+  <div class="flows">
+    <article><span class="mono">Workflow A</span><h3>Planner, coder, reviewer build loop</h3><p>gpt-oss-120b plans the work, predicts the outcome and reviews the result. Muse Glimmer 30B is the only model that writes code.</p></article>
+    <article><span class="mono">Workflow B</span><h3>Shared tool library</h3><p>A library of coding functions, MCP servers and bundled call scripts that the local models know and combine, so agents assemble software from tested parts.</p></article>
+    <article><span class="mono">Workflow C</span><h3>Agentic website builder</h3><p>An agent that takes a brief and builds a website with the local models and the tool library.</p></article>
+    <article><span class="mono">Workflow D</span><h3>Scheduled research briefs</h3><p>A weekly run per topic that produces specs and briefs rather than builds, timed for low-usage hours.</p></article>
+    <article><span class="mono">Workflow E</span><h3>Rubric handoff</h3><p>A frontier model does one-time bulk work once and writes a rubric. The local orchestrator applies that rubric to all ongoing work, so the cloud budget is not spent on repeat work.</p></article>
+    <article><span class="mono">Workflow F</span><h3>Unattended installers</h3><p>Every component installs from one short command and runs without prompts. It stops only for passwords and API keys.</p></article>
+  </div>
+</section>
+
+<style>
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:24px 20px;align-items:start}
+.shots figure{align-content:start}
+.shots img{display:block;max-width:100%;height:auto;border:1px solid var(--ink)}
+.shots b{color:var(--ink)}
+@media (max-width:700px){.shots{grid-template-columns:1fr}}
+</style>
+<section class="sheet" id="dashboard">
+  <header><h2>Control dashboard</h2><span class="mono">Sheet 3 of 5</span></header>
+  <p>One local web dashboard runs the whole system. I talk to the orchestrator, watch the health of the machine and models, approve anything risky, and follow markets. Some controls and personal details are blurred in these screenshots.</p>
+  <div class="shots">
+    <figure><img src="dash-home.jpg" width="895" height="737" alt="Dashboard home: a chat panel for the gpt-oss-120b orchestrator beside a status panel listing backend, Ollama, model, agents, memory, approvals and spending caps."><figcaption><b>Home.</b> Chat with the orchestrator next to a live status panel. Anything that sends, buys, installs or deletes waits for my approval.</figcaption></figure>
+    <figure><img src="dash-assistant.jpg" width="895" height="886" alt="Assistant page: a list of past chats beside a conversation where the assistant identifies a power adapter from a photo."><figcaption><b>Assistant.</b> A chief-of-staff mode reads new mail and upcoming meetings and saves reply drafts. It can never send. Here it identifies a replacement power adapter from a photo.</figcaption></figure>
+    <figure><img src="dash-markets.jpg" width="895" height="925" alt="Markets page for one company: a stock chart, a five-year credit default swap spread chart, a price summary, credit figures, ratings and financials."><figcaption><b>Markets.</b> One company view with stock price, credit spread, ratings and financials side by side, each labelled with its source and fetch time.</figcaption></figure>
+  </div>
+</section>
+
+<style>
+.ba{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--rule);background:var(--panel)}
+.ba>div{padding:20px 22px;display:grid;gap:10px;align-content:start}
+.ba>div:first-child{border-right:1px solid var(--rule)}
+.ba h3,.code h3{font-size:1.2rem;font-weight:700}
+.ba ul{margin:0;padding-left:1.1em;font-size:.98rem;display:grid;gap:4px}
+.ba .now{border-top:3px solid var(--accent)}
+.ba .was{border-top:3px solid var(--rule)}
+.code{display:grid;gap:8px;min-width:0}
+.code p{font-size:.98rem}
+pre{margin:0;overflow-x:auto;background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--accent);padding:14px 16px;font:400 12.5px/1.6 var(--mono);color:var(--ink);tab-size:2}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:24px 20px;align-items:start}
+.shots figure{align-content:start}
+.shots b{color:var(--ink)}
+.steps{margin:0;padding-left:1.3em;display:grid;gap:8px;max-width:65ch}
+.shots img{display:block;max-width:100%;height:auto;border:1px solid var(--ink)}
+@media (max-width:700px){.shots{grid-template-columns:1fr}}
+@media (max-width:700px){.ba{grid-template-columns:1fr}.ba>div:first-child{border-right:0;border-bottom:1px solid var(--rule)}}
+</style>
+<section class="sheet" id="client-site">
+  <header><h2>Website rebuild for a New York radio show</h2><span class="mono">Sheet 4 of 5</span></header>
+  <p>My father hosts The Trevor Wilkins Show, a calypso radio program based in New York City. He wants a bigger online footprint for the show, so I am rebuilding its website on WordPress with a paid membership for the archive and a live map of calypso and soca events around the city. This is an ongoing project. The new site runs on a staging copy while the <a href="https://trevorwilkinsshow.com/">current site</a> stays live.</p>
+  <p>I am not a professional developer. I build the site with ChatGPT, one feature at a time:</p>
+  <ol class="steps">
+    <li>I describe what the show needs in plain language, such as a members-only archive or a map of local events.</li>
+    <li>ChatGPT writes the WordPress plugin, with install steps and a report of what it tested and what it could not test.</li>
+    <li>I install it on the staging copy, try it as a guest and as a member, and report back what broke or looked wrong.</li>
+    <li>We repeat until the feature works, then move to the next one.</li>
+  </ol>
+  <div class="ba">
+    <div class="was"><span class="mono">Before · live site today</span><h3><a href="https://trevorwilkinsshow.com/">trevorwilkinsshow.com</a></h3>
+      <ul><li>Live stream player and links out to recordings</li><li>Archive pages listed by year</li><li>Donation button, book links and a contact form</li><li>No memberships and no event listings</li></ul></div>
+    <div class="now"><span class="mono">After · staging build, in progress</span><h3>WordPress with three custom plugins</h3>
+      <ul><li>TWS+ membership that unlocks the live stream and the archive vault</li><li>Calypso Around NYC map with 24 places shown and 27 event records in the database</li><li>Hourly event import from ticketing and promoter feeds, with an approval step</li><li>New homepage with an illustrated hero, signpost tiles and a donate prompt</li></ul></div>
+  </div>
+  <div class="shots">
+    <figure><img src="home-before.jpg" width="1620" height="836" alt="Current homepage: two dark panels with embedded audio players over a photo background, then a text introduction and a book photo."><figcaption><b>Before.</b> The current homepage at trevorwilkinsshow.com.</figcaption></figure>
+    <figure><img src="home-after.jpg" width="1080" height="943" alt="New homepage: an orange hero panel with the show title, an illustrated host, a locked live stream player, a donate badge, and three signpost tiles below."><figcaption><b>After.</b> The new homepage on the staging build. The live stream player opens for TWS+ members.</figcaption></figure>
+    <figure><img src="archive-before.jpg" width="1620" height="496" alt="Current archive page: four columns of red link buttons, one per recording date."><figcaption><b>Before.</b> A current archive page, with one link button per recording.</figcaption></figure>
+    <figure><img src="vault.jpg" width="720" height="561" alt="VIP Calypso Vault page: a year filter above three recording cards, each with an audio player."><figcaption><b>After.</b> The members-only archive vault, filtered by year, with players on the page.</figcaption></figure>
+    <figure><img src="map.jpg" width="540" height="918" alt="Calypso Around NYC page: filters for neighbourhood, borough, location type and dates above a map of New York City with clustered place markers."><figcaption><b>New.</b> Calypso Around NYC, with filters, layer switches and 24 places on the map.</figcaption></figure>
+  </div>
+  <div class="flows">
+    <article><span class="mono">Function 1</span><h3>Membership gate</h3><p>Shortcodes wrap any player or page section. Members see the content, guests see a join card, and gated pages are excluded from caching.</p></article>
+    <article><span class="mono">Function 2</span><h3>Event discovery</h3><p>The importer searches Ticketmaster for soca, calypso and steelpan within 35 miles of Brooklyn, and reads structured event data from approved promoter pages.</p></article>
+    <article><span class="mono">Function 3</span><h3>Data quality rules</h3><p>Every event needs a source link, a timezone-aware start and a street address that geocodes to one of the five boroughs. Cancelled and stale events drop off the map.</p></article>
+    <article><span class="mono">Function 4</span><h3>Map layers</h3><p>Visitors filter by borough and date, see places by type, an activity heat layer for events, and optional circles sized by reported post impressions.</p></article>
+  </div>
+  <div class="code">
+    <h3>Membership gate</h3>
+    <p>One shortcode decides whether a visitor sees the content or the join card. Excerpt from the membership plugin.</p>
+<pre><code>add_shortcode('tws_members', function ($atts, $content = '') {
+    $atts = shortcode_atts(array('silent' =&gt; 'no'), $atts, 'tws_members');
+    if ( ! ready() )   { return notice(); }
+    if ( ! allowed() ) { return $atts['silent'] === 'yes' ? '' : gate_card(); }
+    return do_shortcode($content);
+});
+
+function allowed() {
+    if ( ! ready() ) { return false; }
+    if ( current_user_can('manage_options') ) { return true; }
+    return is_user_logged_in()
+        &amp;&amp; pms_is_member_of_plan(plan_ids(), get_current_user_id());
+}</code></pre>
+  </div>
+  <div class="code">
+    <h3>Reading events from a promoter's page</h3>
+    <p>The importer accepts only events that publish a full street address, and carries cancellations through. Excerpt from the map plugin, reformatted.</p>
+<pre><code>$types = (array) ($node['@type'] ?? []);
+if (array_intersect($types, ['Event', 'MusicEvent', 'Festival'])) {
+    $location = $node['location'] ?? [];
+    $a = is_array($location) ? ($location['address'] ?? []) : [];
+    // Full street addresses only. Broad city or online events remain unmapped.
+    if (is_array($a) &amp;&amp; !empty($a['streetAddress'])) {
+        $status = $node['eventStatus'] ?? '';
+        $status = strpos($status, 'Cancelled') !== false ? 'cancelled'
+                : (strpos($status, 'Postponed') !== false ? 'postponed' : 'scheduled');
+        $events[] = ['name' =&gt; $node['name'] ?? '', 'start' =&gt; $node['startDate'] ?? '',
+                     'end' =&gt; $node['endDate'] ?? '', 'status' =&gt; $status, /* venue, source */];
+    }
+}</code></pre>
+  </div>
+  <div class="code">
+    <h3>Sizing the impression circles</h3>
+    <p>Circles grow on a log scale and stop growing at one million impressions. An event with no analytics gets no circle.</p>
+<pre><code>score         = min(6, log10(1 + reported_impressions))
+radius_pixels = 12 + 7 * score
+fill_opacity  = 0.12 + 0.10 * score</code></pre>
+  </div>
+</section>
+
+<style>
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.why h3{font-size:1.15rem;font-weight:700;margin-bottom:6px}
+.why p{font-size:.98rem}
+@media (max-width:700px){.why{grid-template-columns:1fr;gap:18px}}
+footer{border-top:1px solid var(--ink);padding-top:16px}
+</style>
+<section class="sheet" id="small-business">
+  <header><h2>What this approach offers a small business</h2><span class="mono">Sheet 5 of 5</span></header>
+  <div class="why">
+    <div><h3>Data stays in the building</h3><p>Customer records, invoices and internal documents are processed on the owner's machine instead of a third-party server.</p></div>
+    <div><h3>Predictable cost</h3><p>Open-weight models run on hardware the business already owns, with no per-request bill for day-to-day work.</p></div>
+    <div><h3>Checked output</h3><p>A second model reviews what the first one writes, so a non-technical owner gets work that has already had one review.</p></div>
+  </div>
+</section>
+
+<footer><p class="mono">Open Weight Model Project · The Trevor Wilkins Show website rebuild</p></footer>
+</main>
+</body>
+</html>
